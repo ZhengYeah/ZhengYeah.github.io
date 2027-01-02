@@ -283,21 +283,26 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 16px 0; /* Margin to unify with other soft-cards */
+  margin: 2px 0 14px;
 }
 
 .profile-bio {
   display: flex;
   flex-direction: column;
-  height: 185px;
   justify-content: space-between;
+}
+
+.profile-bio > div:first-child {
+  line-height: 1.5;
 }
 
 @media screen and (min-width: 651px) {
   /* Dividers pinned to rows 2 and 4; divs auto-fill rows 1, 3, 5 */
   .profile-bio {
     display: grid;
+    min-height: 185px;
     grid-template-rows: auto 1fr auto 1fr auto;
+    row-gap: 10px;
   }
 
   .profile-bio::before,
@@ -407,10 +412,6 @@ header {
   }
 
   /* Centered profile bio on mobile */
-  .profile-bio {
-    height: auto;
-  }
-
   .profile-bio > div {
     margin-top: 16px;
     text-align: center;
@@ -505,6 +506,60 @@ h2.heading {
   border-top: 1px dashed var(--divider-color);
 }
 
+/******************** Awards and biography ********************/
+
+.awards-list {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.awards-list li,
+.bio-list .paper-entry > p {
+  display: grid;
+  align-items: baseline;
+  justify-items: start;
+  column-gap: 8px;
+}
+
+.awards-list li {
+  grid-template-columns: auto 1fr auto;
+}
+
+.awards-list p {
+  margin: 0;
+  color: var(--muted-text-color);
+}
+
+.awards-list strong {
+  color: var(--text-color);
+}
+
+.bio-list .paper-entry > p {
+  grid-template-columns: 1fr auto;
+}
+
+.entry-date {
+  color: var(--muted-text-color);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  .awards-list li {
+    grid-template-columns: auto 1fr;
+  }
+
+  .awards-list .entry-date {
+    grid-column: 2;
+  }
+
+  .bio-list .paper-entry > p {
+    grid-template-columns: 1fr;
+  }
+}
+
 /******************** Footer ********************/
 
 .footer {
@@ -526,6 +581,7 @@ h2.heading {
   margin: auto;
   padding: 10px 0 20px;
   font-size: var(--small-text);
+  line-height: 1.5;
   color: var(--muted-text-color);
   display: flex;
   justify-content: space-between;
